@@ -145,6 +145,10 @@ export default function WorkersScreen() {
       {error && scripts !== null ? (
         <Text style={styles.inlineError}>{error}</Text>
       ) : null}
+      <Text style={styles.footerNote}>
+        Viewing only in this version. Editing and deploying Workers ships in
+        v1.1.
+      </Text>
     </View>
   );
 }
@@ -189,6 +193,13 @@ const styles = StyleSheet.create({
   inlineError: {
     color: colors.danger,
     fontSize: 13,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.lg,
+  },
+  footerNote: {
+    color: colors.faint,
+    fontSize: 13,
+    lineHeight: 18,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.lg,
   },
