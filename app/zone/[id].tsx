@@ -185,11 +185,14 @@ export default function ZoneOverviewScreen() {
 
   const totals = useMemo(() => {
     const days = analytics ?? [];
+    const bytes = days.reduce((n, d) => n + d.bytes, 0);
+    const cachedBytes = days.reduce((n, d) => n + d.cachedBytes, 0);
     return {
       requests: days.reduce((n, d) => n + d.requests, 0),
-      bytes: days.reduce((n, d) => n + d.bytes, 0),
+      bytes,
       threats: days.reduce((n, d) => n + d.threats, 0),
       uniques: days.reduce((n, d) => n + d.uniques, 0),
+      cachedPct: bytes > 0 ? Math.round((cachedBytes / bytes) * 100) : 0,
     };
   }, [analytics]);
 
@@ -247,6 +250,12 @@ export default function ZoneOverviewScreen() {
           <View style={styles.statRow}>
             <StatCard label="Threats blocked" value={formatNumber(totals.threats)} />
             <StatCard label="Unique visitors" value={formatCompact(totals.uniques)} />
+          </View>
+          <View style={styles.statRow}>
+            <StatCard
+              label="Bandwidth served from cache"
+              value={`${totals.cachedPct}%`}
+            />
           </View>
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Requests per day</Text>

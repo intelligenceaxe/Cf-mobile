@@ -113,6 +113,8 @@ export interface AnalyticsDay {
   date: string;
   requests: number;
   bytes: number;
+  cachedBytes: number;
+  cachedRequests: number;
   threats: number;
   pageViews: number;
   uniques: number;
@@ -149,7 +151,14 @@ interface GraphQlResponse {
       zones?: Array<{
         httpRequests1dGroups?: Array<{
           dimensions: { date: string };
-          sum: { requests: number; bytes: number; threats: number; pageViews: number };
+          sum: {
+            requests: number;
+            bytes: number;
+            cachedBytes: number;
+            cachedRequests: number;
+            threats: number;
+            pageViews: number;
+          };
           uniq: { uniques: number };
         }>;
       }>;
@@ -168,7 +177,7 @@ query ZoneAnalytics($zoneTag: string, $since: Date, $until: Date) {
         orderBy: [date_ASC]
       ) {
         dimensions { date }
-        sum { requests bytes threats pageViews }
+        sum { requests bytes cachedBytes cachedRequests threats pageViews }
         uniq { uniques }
       }
     }
@@ -398,6 +407,8 @@ export class CloudflareClient {
       date: g.dimensions.date,
       requests: g.sum.requests,
       bytes: g.sum.bytes,
+      cachedBytes: g.sum.cachedBytes,
+      cachedRequests: g.sum.cachedRequests,
       threats: g.sum.threats,
       pageViews: g.sum.pageViews,
       uniques: g.uniq.uniques,
