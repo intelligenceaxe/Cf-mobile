@@ -23,7 +23,7 @@ eas login
 1. Sign in to App Store Connect with the Apple ID above.
 2. My Apps, then the plus button, then New App.
 3. Platform iOS, name **Cf-mobile**, primary language English,
-   bundle ID **ca.axe.cf-mobile** (create it in the form if it is not
+   bundle ID **ca.axe.cfmobile** (create it in the form if it is not
    listed yet), any SKU (for example `cf-mobile-001`).
 4. Note the numeric **Apple ID** of the app record (App Information
    page). That number is the `ascAppId` used in step 4.

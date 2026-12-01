@@ -10,7 +10,7 @@
     },
     "icon": "./assets/icon.png",
     "ios": {
-      "bundleIdentifier": "ca.axe.cf-mobile",
+      "bundleIdentifier": "ca.axe.cfmobile",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
